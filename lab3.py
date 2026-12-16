@@ -96,22 +96,13 @@ def compare_speed(events):
 
     moore_time = median(repeat(run_moore, number=1, repeat=7))
     mealy_time = median(repeat(run_mealy, number=1, repeat=7))
-    print("\nСравнение времени работы")
+    print("Сравнение времени работы")
     print(f"Число событий: {len(events)}")
     print(f"Мур:  {moore_time * 1000:.3f} мс")
     print(f"Мили: {mealy_time * 1000:.3f} мс")
 
 
 def main():
-    moore = MooreMachine(start, moves, signals)
-    mealy = MealyMachine(start, mealy_moves)
-
-    print("Событие   | Мур            | Мили")
-    for event in sample:
-        moore.process(event)
-        signal = mealy.process(event)
-        print(f"{event:<9} | {moore.get_output():<14} | {signal}")
-
     compare_speed(sample * 1000)
 
     print("\nАлгоритм Маркова")
